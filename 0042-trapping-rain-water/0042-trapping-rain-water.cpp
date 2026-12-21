@@ -1,27 +1,23 @@
 class Solution {
 public:
     int trap(vector<int>& arr) {
-        int left=0;
-        int n=arr.size();
-        int right=n-1;
-        int maxAns=0;
-        int leftMax=0;
-        int rightMax=0;
-        while(left<=right){
-            leftMax=max(leftMax,arr[left]);
-            rightMax=max(rightMax,arr[right]);
+        int n = arr.size();
+        int left = 0, right = n - 1;
+        int lmax = 0;
+        int ans=0;
+        int rmax = 0;
+        while (left < right) {
+            lmax = max(lmax, arr[left]);
+            rmax = max(rmax, arr[right]);
 
-            if(leftMax<=rightMax){
-                int trap=leftMax-arr[left];
-                maxAns+=trap;
+            if (lmax < rmax) {
+                ans += lmax - arr[left];
                 left++;
-            }else{
-                //rightMax decide
-                int trap=rightMax-arr[right];
-                maxAns+=trap;
+            } else {
+                ans += rmax - arr[right];
                 right--;
             }
         }
-        return maxAns;
+        return ans;
     }
 };
