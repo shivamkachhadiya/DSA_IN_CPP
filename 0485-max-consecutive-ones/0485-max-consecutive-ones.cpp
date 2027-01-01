@@ -1,17 +1,19 @@
 class Solution {
 public:
-    int findMaxConsecutiveOnes(vector<int>& nums) {
-        int n=nums.size();
+    int findMaxConsecutiveOnes(vector<int>& arr) {
+        int n=arr.size();
+        int maxAns=0;
         int count=0;
-        int maxi=0;
-        for(int i=0;i<nums.size();i++){
-            if(nums[i]==1){
+        for(int i=0;i<=n-1;i++){
+            if(arr[i]!=0){
                 count++;
-                maxi=max(maxi,count);
-            }else{
+                maxAns=max(maxAns,count);
+            }
+            else{
+                maxAns=max(maxAns,count);
                 count=0;
             }
         }
-        return maxi;
+        return maxAns;
     }
 };
