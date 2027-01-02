@@ -1,24 +1,24 @@
 class Solution {
 public:
     int numSubarrayProductLessThanK(vector<int>& arr, int k) {
-        int n=arr.size();
+        int n = arr.size();
+        int left = 0;
+        int right = 0;
+        int count = 0;
+        int currProd = 1;
                 if (k <= 1) return 0;
 
-        int maxProd=1;
-        int left=0;
-        int count=0;
+        while (right < n) {
 
-        for(int right=0;right<n;right++){
-            maxProd*=arr[right];
-           
+            currProd *= arr[right];
 
-            while(maxProd>=k){
-                maxProd/=arr[left];
+            while (currProd >= k) {
+                currProd /= arr[left];
                 left++;
             }
+            count += right - left + 1;
 
-            count+=right-left+1;
-            
+            right++;
         }
         return count;
     }
